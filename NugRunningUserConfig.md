@@ -58,9 +58,9 @@ you only need to fill in those you want to override.
 Removing spells
 ---------------
 ##### Single
-Spell(id, nil)
+    Spell(id, nil)
 ##### All
-helpers.RemoveAll()  
+    helpers.RemoveAll()  
 
 Figuring out spell ID
 ---------------------
