@@ -48,11 +48,12 @@ To add a new spell, you need to call a function corresponding to timer type.
 
 Modifying existing configuration
 --------------------------------
-With ModSpell, ModCooldown, ModActivation functions you can change properties of spells existing in default configuration,
-without completely overwriting them. They use the same format as "Add" functions,
-but instead of supplying full list of properties, you only need to fill in those you want to override.  
-Example:  
-    ModSpell(348, { color = colors.WOO }) -- will change Immolate color
+With _ModSpell, ModCooldown, ModActivation_ functions you can change properties of spells existing in default configuration, without completely overwriting them.  
+They use the same format as "Add" functions, but instead of supplying full list of properties,
+you only need to fill in those you want to override.
+
+##### Example:
+    ModSpell(348, { color = colors.WOO }) -- will change only Immolate color
 
 Removing spells
 ---------------
