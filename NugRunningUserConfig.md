@@ -53,38 +53,43 @@ without completely overwriting them. They use the same format as "Add" functions
 but instead of supplying full list of properties, you only need to fill in those you want to override.  
 Example:  
     ModSpell(348, { color = colors.WOO }) -- will change Immolate color
+
 Removing spells
 ---------------
 ##### Single
 Spell(id, nil)
 ##### All
 helpers.RemoveAll()  
+
 Figuring out spell ID
 ---------------------
-You can just find your spell on wowhead, and 12292 in http://www.wowhead.com/spell=12292 would be it's id in wow too.
-In-game methods:
-1) /nrun debug - display combat log events in chat
-2) Macro to list ids of your buffs:
-/script for i=1, 100 do local name, _,_,_,_,_,_,_,_,_, spellID = UnitBuff("player", i); if not name then break end; print( name, spellID) end
-3) Macro to get id of spell under your mouse in spellbook:
-/script local f = GetMouseFocus(); local sn = f.SpellName; if sn then local t,id = GetSpellBookItemInfo(sn:GetText()); print (sn,id) end
+You can just find your spell on wowhead, and _12292_ in http://www.wowhead.com/spell=12292 would be it's id in wow too.
+#### In-game methods:
+1. `/nrun debug` - display combat log events in chat
+2. Macro to list ids of your buffs:
 
-Item cooldowns
-==============
-To create a timer for internal (or not) item cooldown, you need to create an EventTimer for it's proc/use spell.  
-Usually, it's like this:
+        /script for i=1, 100 do local name, _,_,_,_,_,_,_,_,_, spellID = UnitBuff("player", i); if not name then break end; print( name, spellID) end
+3. Macro to get id of spell under your mouse in spellbook:
+
+        /script local f = GetMouseFocus(); local sn = f.SpellName; if sn then local t,id = GetSpellBookItemInfo(sn:GetText()); print (sn,id) end
+
+Internal cooldowns
+--------------
+To create a timer for internal cooldown, you need to create an EventTimer for it's proc/use spell.
+
     EventTimer({ event = "SPELL_AURA_APPLIED", spellID = 101291, color = colors.WOO, duration = 45 })
-As there's no way to check item's internal cooldown from wow itself,
-you'll have to rely on wowhead comments or determine it yourself.  
-For event timers "duration" property is really important,
-because unlike other timer types, here it's always used.
+
+For event timers _duration_ property is really important,
+because unlike other timer types, here it's always used, as there's no way to get it from wow itself.
 
 Colors
 ------
-Defining new colors:  
+Defining new colors:
+
     colors["CUSTOM1"] = { .5, .5, 1 }
 
 If you don't want colored bars, use this:
+
     helpers.WipeColors()
     colors["DEFAULT_BUFF"] = { .4, .4, .4 }
     colors["DEFAULT_DEBUFF"] = { .4, .4, .4 }
