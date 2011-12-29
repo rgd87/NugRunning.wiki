@@ -29,6 +29,8 @@ To add a new spell, you need to call a function corresponding to timer type.
     glowtime        - when to start glowing
     fixedlen        - allows to align several spells to single fading speed, by forcing max time to X
     anySource       - allows events coming from other players
+    priority        - customization of timer order. Default priority is 0,
+                      timers with equal priority sorted by expiration time.
 
 ### Spell properties
     pvpduration     - same as duration, but for pvp targets (pets, players)
@@ -97,6 +99,7 @@ If you don't want colored bars, use this:
 
 Font & texture
 --------------
-    NugRunning.texture = "Interface\\AddOns\\NugRunning\\statusbar"
-    NugRunning.nameFont = { font = "Interface\\AddOns\\yourfont.ttf", size = 12 }
-    NugRunning.timeFont = { font = "Interface\\AddOns\\yourfont.ttf", size = 10 }
+    NugRunningConfig.texture = "Interface\\AddOns\\NugRunning\\statusbar"
+    NugRunningConfig.nameFont = { font = "Interface\\AddOns\\yourfont.ttf", size = 12 }
+    NugRunningConfig.timeFont = { font = "Interface\\AddOns\\yourfont.ttf", size = 10 }
+    NugRunningConfig.stackFont = { font = "Fonts\\FRIZQT__.TTF", size = 10 }
