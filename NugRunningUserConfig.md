@@ -37,6 +37,8 @@ To add a new spell, you need to call a function corresponding to timer type.
     multiTarget     - for aoe auras, like thunderclap or shadowfury.
                           Condensing timers from multiple targets into one.
     shout           - while being multitarget spell, ignore everyone except palyer character.
+    charged         - (unstable) transforms timer into stack counter.
+    maxcharge       - max amount of possible applications of spell, when it's charged.
 
 ### Activation properties
     showid          - use other spellID for timer icon and name
@@ -99,6 +101,9 @@ If you don't want colored bars, use this:
 
 Font & texture
 --------------
+    NugRunningConfig.width = 200       -- if w & h are present, they will override values from saved variables
+    NugRunningConfig.height = 20
+    
     NugRunningConfig.texture = "Interface\\AddOns\\NugRunning\\statusbar"
     NugRunningConfig.nameFont = { font = "Interface\\AddOns\\yourfont.ttf", size = 12 }
     NugRunningConfig.timeFont = { font = "Interface\\AddOns\\yourfont.ttf", size = 10 }
