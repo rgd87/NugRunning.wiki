@@ -31,8 +31,11 @@ To add a new spell, you need to call a function corresponding to timer type.
     anySource       - allows events coming from other players
     priority        - customization of timer order. Default priority is 0,
                       timers with equal priority sorted by expiration time.
+                      You can also use negative priorities.
 
 ### Spell properties
+    duration        - timer duration, generally used only when precise info cannot be obtained
+                      from the game.
     pvpduration     - same as duration, but for pvp targets (pets, players)
     multiTarget     - for aoe auras, like thunderclap or shadowfury.
                           Condensing timers from multiple targets into one.
