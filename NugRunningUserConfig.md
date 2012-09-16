@@ -1,7 +1,8 @@
 **NugRunningUserConfig** allows you to have your own portable configuration, without skipping default config updates.  
 Use NugRunning/config.lua as reference and place your changes here.
 
-## Timer types
+DL: [WoWInterface](http://www.wowinterface.com/downloads/info21432-NugRunningUserConfig.html)
+#Timer types#
 **Spell**           - for usual buffs/debuffs  
 **Cooldown**        - for your character ability cooldowns  
 **Activation**      - timers based on "Spell Activation Overlay",  
