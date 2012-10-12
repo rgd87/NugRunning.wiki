@@ -1,5 +1,5 @@
 **NugRunningUserConfig** allows you to have your own portable configuration, without skipping default config updates.  
-Use NugRunning/config.lua as reference and place your changes here.
+Use NugRunning/config.lua as reference and place your changesinto NugRunningConfig/userconfig.lua.
 
 DL: [WoWInterface](http://www.wowinterface.com/downloads/info21432-NugRunningUserConfig.html)
 #Timer types#
