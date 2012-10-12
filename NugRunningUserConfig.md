@@ -39,14 +39,13 @@ To add a new spell, you need to call a function corresponding to timer type.
                       from the game.
     pvpduration     - same as duration, but for pvp targets (pets, players)
     singleTarget    - timer is only displayed if it's on current target or you have no target.
-                          More like UNIT_AURA addons. Used to prevent spam.
+                      More like UNIT_AURA addons. Used to prevent spam.
     multiTarget     - for aoe auras, like thunderclap or shadowfury.
-                          Condensing timers from multiple targets into one. Used to prevent spam.
+                      Condensing timers from multiple targets into one. Used to prevent spam.
     with_cooldown   - (experimental) effect-cooldown pair. Effect is displayed, but cooldown for
-                          specified ability activates only after effect ends. "with_cooldown" property
-                          should contain the whole cooldown timer settings table, with an addition of "id" property
-                          NOTE: Quite often spellID of ability itself and it's effect are different.
-    shout           - while being multitarget spell, ignore everyone except palyer character.
+                      specified ability activates only after effect ends. "with_cooldown" property
+                      should contain the whole cooldown timer settings table, with an addition of "id" property
+                      NOTE: Quite often spellID of ability itself and it's effect are different.
     nameplates      - mark spell to be used on nameplates
     charged         - (unstable) transforms timer into stack counter.
     maxcharge       - max amount of possible applications of spell, when it's charged.
