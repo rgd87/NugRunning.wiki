@@ -33,6 +33,10 @@ To add a new spell, you need to call a function corresponding to timer type.
     priority        - customization of timer order. Default priority is 0,
                       timers with equal priority sorted by expiration time.
                       You can also use negative priorities.
+    specmask        - hex number indicating in what specs timer should appear in,
+                      e.g. 0x0F00 for only THIRD druid spec from the standard
+                      spec order (Balance, Feral, Guardian, Restoration).
+                      0x0FF = first and second specs.
 
 ### Spell properties
     duration        - timer duration, generally used only when precise info cannot be obtained
