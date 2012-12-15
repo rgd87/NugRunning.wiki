@@ -29,7 +29,7 @@ To add a new spell, you need to call a function corresponding to timer type.
                       e.g., 3.5 for haunt is roughly equals to cast time + travel time at 30yd range.
     glowtime        - when to start glowing
     fixedlen        - allows to align several spells to single fading speed, by forcing max time to X
-    anySource       - allows events coming from other players
+    scale           - bar vertical scale specific to current timer between 0 and 1.
     priority        - customization of timer order. Default priority is 0,
                       timers with equal priority sorted by expiration time.
                       You can also use negative priorities.
@@ -44,6 +44,7 @@ To add a new spell, you need to call a function corresponding to timer type.
     pvpduration     - same as duration, but for pvp targets (pets, players)
     singleTarget    - timer is only displayed if it's on current target or you have no target.
                       More like UNIT_AURA addons. Used to prevent spam.
+    affiliation     - <nil|"raid"|"any"> - allows events from party/raid members or from outsiders.
     multiTarget     - for aoe auras, like thunderclap or shadowfury.
                       Condensing timers from multiple targets into one. Used to prevent spam.
     with_cooldown   - (experimental) effect-cooldown pair. Effect is displayed, but cooldown for
@@ -62,7 +63,7 @@ To add a new spell, you need to call a function corresponding to timer type.
 ### EventTimer properties
     event           - event type of COMBAT_LOG_EVENT_UNFILTERED
     spellID         - spell id for event
-    anySource       - allows events coming from other players
+    affiliation     - <nil|"raid"|"any"> - allows events from party/raid members or from outsiders.
 
 Modifying existing configuration
 --------------------------------
