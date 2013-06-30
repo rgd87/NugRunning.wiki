@@ -24,7 +24,8 @@ To add a new spell, you need to call a function corresponding to timer type.
     timeless        - infinite timer
     shine           - play shine animation when timer is created
     shinerefresh    - shine when refreshed
-    tick            - tick interval, negative interval ignores haste.
+    tick            - tick interval, negative interval ignores haste. Enables dot ticks.
+                      Don't forget to remove "recast_mark" property when adding ticks.
     tickshine       - play shine animation when tick is expired.
     overlay         - table containing {startTime, endTime, alpha}, creates shadowed area between these.
                       Special values: "tick", "tickend", "end"
