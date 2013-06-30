@@ -24,6 +24,10 @@ To add a new spell, you need to call a function corresponding to timer type.
     timeless        - infinite timer
     shine           - play shine animation when timer is created
     shinerefresh    - shine when refreshed
+    tick            - tick interval, negative interval ignores haste.
+    tickshine       - play shine animation when tick is expired.
+    overlay         - table containing {startTime, endTime, alpha}, creates shadowed area between these.
+                      Special values: "tick", "tickend", "end"
     recast_mark     - place mark on a timer, that will shine when passed through,
                       indicating that you can start recsating.
                       e.g., 3.5 for haunt is roughly equals to cast time + travel time at 30yd range.
