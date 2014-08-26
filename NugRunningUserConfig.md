@@ -5,6 +5,7 @@ DL: [WoWInterface](http://www.wowinterface.com/downloads/info21432-NugRunningUse
 #Timer types#
 **Spell**           - for usual buffs/debuffs  
 **Cooldown**        - for your character ability cooldowns  
+**Cast**            - castbar timer
 **Activation**      - timers based on "Spell Activation Overlay",  
                       it's that shiny border on actionbars, that tells you what to do  
 **EventTimer**      - for internal cooldowns and combat log events in general  
@@ -13,7 +14,8 @@ To add a new spell, you need to call a function corresponding to timer type.
 
     Spell(id, options)           Args:
     Cooldown(id, options)        id - spellID number, for Spell you also can use table with multiple IDs 
-    Activation(id, options)      options - table with timer properties, if nil timer will be disabled
+    Activation(id, options)      options - table with timer properties, if nil timer will be disabled [UNUSED]
+    Cast(id, options)
     EventTimer(options)  
 
 ## Properties
@@ -28,11 +30,14 @@ To add a new spell, you need to call a function corresponding to timer type.
                       Don't forget to remove "recast_mark" property when adding ticks.
     tickshine       - play shine animation when tick is expired.
     overlay         - table containing {startTime, endTime, alpha}, creates shadowed area between these.
-                      Special values: "tick", "tickend", "end"
+                      Special values: "tick", "tickend", "end", "gcd"
     recast_mark     - place mark on a timer, that will shine when passed through,
                       indicating that you can start recsating.
                       e.g., 3.5 for haunt is roughly equals to cast time + travel time at 30yd range.
     glowtime        - when to start glowing
+    glowghost       - glow when in ghost state
+    glowstack       - glow if amount of applications >= X
+    
     fixedlen        - allows to align several spells to single fading speed, by forcing max time to X
     scale           - bar vertical scale specific to current timer between 0 and 1.
     priority        - customization of timer order. Default priority is 0,
@@ -52,13 +57,12 @@ To add a new spell, you need to call a function corresponding to timer type.
     affiliation     - <nil|"raid"|"any"> - allows events from party/raid members or from outsiders.
     multiTarget     - for aoe auras, like thunderclap or shadowfury.
                       Condensing timers from multiple targets into one. Used to prevent spam.
-    with_cooldown   - (experimental) effect-cooldown pair. Effect is displayed, but cooldown for
-                      specified ability activates only after effect ends. "with_cooldown" property
-                      should contain the whole cooldown timer settings table, with an addition of "id" property
-                      NOTE: Quite often spellID of ability itself and it's effect are different.
     nameplates      - mark spell to be used on nameplates
     charged         - (unstable) transforms timer into stack counter.
     maxcharge       - max amount of possible applications of spell, when it's charged.
+
+### Cooldown properties
+    hide_until      - don't start timer until X seconds left
 
 ### Activation properties
     showid          - use other spellID for timer icon and name
