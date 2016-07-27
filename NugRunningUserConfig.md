@@ -98,9 +98,13 @@ You can just find your spell on wowhead, and _12292_ in http://www.wowhead.com/s
 #### In-game methods:
 1. `/nrun debug` - display combat log events in chat
 2. Macro to list ids of all current player auras:
+
     /nrun listauras player
+
 Target:
+
     /nrun listauras target
+
 3. Macro to get id of spell under your mouse in spellbook:
 
         /script local f = GetMouseFocus(); local sn = f.SpellName; if sn then local t,id = GetSpellBookItemInfo(sn:GetText()); print (sn,id) end
