@@ -5,7 +5,7 @@ DL: [WoWInterface](http://www.wowinterface.com/downloads/info21432-NugRunningUse
 #Timer types#
 **Spell**           - for usual buffs/debuffs  
 **Cooldown**        - for your character ability cooldowns  
-**Cast**            - castbar timer
+**Cast**            - castbar timer  
 **Activation**      - timers based on "Spell Activation Overlay",  
                       it's that shiny border on actionbars, that tells you what to do  
 **EventTimer**      - for internal cooldowns and combat log events in general  
@@ -24,6 +24,8 @@ To add a new spell, you need to call a function corresponding to timer type.
     short           - short name for spell
     color           - RGB table of for bar color
     timeless        - infinite timer
+    scale           - vertical scale of timer, if it's below 0.7 then text labels become hidden
+    scale_until     - until duration is less than X, timer is minimized
     shine           - play shine animation when timer is created
     shinerefresh    - shine when refreshed
     tick            - tick interval, negative interval ignores haste. Enables dot ticks.
@@ -95,13 +97,10 @@ Figuring out spell ID
 You can just find your spell on wowhead, and _12292_ in http://www.wowhead.com/spell=12292 would be it's id in wow too.
 #### In-game methods:
 1. `/nrun debug` - display combat log events in chat
-2. Macro to list ids of your buffs:
-
-        /script for i=1, 100 do local name, _,_,_,_,_,_,_,_,_, spellID = UnitBuff("player", i); if not name then break end; print( name, spellID) end
-Target debuffs:
-
-        /script for i=1, 100 do local name, _,_,_,_,_,_,_,_,_, spellID = UnitDebuff("target", i); if not name then break end; print( name, spellID) end
-
+2. Macro to list ids of all current player auras:
+    /nrun listauras player
+Target:
+    /nrun listauras target
 3. Macro to get id of spell under your mouse in spellbook:
 
         /script local f = GetMouseFocus(); local sn = f.SpellName; if sn then local t,id = GetSpellBookItemInfo(sn:GetText()); print (sn,id) end
