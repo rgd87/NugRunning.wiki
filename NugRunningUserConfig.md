@@ -23,6 +23,7 @@ To add a new spell, you need to call a function corresponding to timer type.
     name            - text on the progress bar. (Note: if you want localized spell names, use /nrun localnames)
     short           - short name for spell
     color           - RGB table of for bar color
+    color2          - if present, timer color shifts from "color" to "color2" as it's progressing
     timeless        - infinite timer
     scale           - vertical scale of timer, if it's below 0.7 then text labels become hidden
     scale_until     - until duration is less than X, timer is minimized
