@@ -39,6 +39,10 @@ To add a new spell, you need to call a function corresponding to timer type.
     glowtime        - when to start glowing
     glowghost       - glow when in ghost state
     glowstack       - glow if amount of applications >= X
+    arrow           - color of the stripe on the left side of timer frame
+    glow2time       - time when it starts to spin
+    effect          - 3d effect when timer is present
+    ghosteffect     - 3d effect when timer turns to ghost
     
     fixedlen        - allows to align several spells to single fading speed, by forcing max time to X
     scale           - bar vertical scale specific to current timer between 0 and 1.
