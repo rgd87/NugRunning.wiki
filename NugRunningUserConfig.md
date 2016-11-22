@@ -31,7 +31,7 @@ To add a new spell, you need to call a function corresponding to timer type.
     tick            - tick interval, negative interval ignores haste. Enables dot ticks.
                       Don't forget to remove "recast_mark" property when adding ticks.
     tickshine       - play shine animation when tick is expired.
-    overlay         - table containing {startTime, endTime, alpha}, creates shadowed area between these.
+    overlay         - table containing {startTime, endTime[, alpha, isHasteReduced]}, creates shadowed area to indicate stuff.
                       Special values: "tick", "tickend", "end", "gcd"
     recast_mark     - place mark on a timer, that will shine when passed through,
                       indicating that you can start recsating.
