@@ -58,6 +58,7 @@ To add a new spell, you need to call a function corresponding to timer type.
 ### Spell properties
     duration        - timer duration, generally used only when precise info cannot be obtained
                       from the game.
+    maxtimers       - max amount of timers that can exist
     pvpduration     - same as duration, but for pvp targets (pets, players)
     singleTarget    - timer is only displayed if it's on current target or you have no target.
                       More like UNIT_AURA addons. Used to prevent spam.
