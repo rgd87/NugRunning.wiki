@@ -1,6 +1,8 @@
 **NugRunningUserConfig** allows you to have your own portable configuration, without skipping default config updates.  
 Use NugRunning/config.lua as reference and place your changes into NugRunningUserConfig/userconfig.lua.
 
+In-game GUI Settings > User Config > Default Config
+
 DL: [WoWInterface](http://www.wowinterface.com/downloads/info21432-NugRunningUserConfig.html)
 
 ### Timer types
@@ -18,7 +20,7 @@ To add a new spell, you need to call a function corresponding to timer type.
     Cooldown(id, options)        id - spellID number, for Spell you also can use table with multiple IDs 
     Activation(id, options)      options - table with timer properties, if nil timer will be disabled [UNUSED]
     Cast(id, options)
-    EventTimer(options)  
+    EventTimer(id, options)  
 
 ## Properties
 ### Common
@@ -75,9 +77,11 @@ To add a new spell, you need to call a function corresponding to timer type.
     hide_until      - don't start timer until X seconds left
 
 ### Activation properties
+    duration        - timer duration
     showid          - use other spellID for timer icon and name
     for_cd          - don't create a new timer, but merge with existing cooldown timer for the same spell.
-                      e.g. Raging Blow cooldown timer will become transparent when enrage fades halfway through.
+    effect          - when used with "for_cd" shows this effect on cooldown timer when spell is activated
+    ghost           - when used with "for_cd" temporarily overrides cooldown timer ghost duration
 
 ### EventTimer properties
     event           - event type of COMBAT_LOG_EVENT_UNFILTERED
@@ -137,13 +141,3 @@ If you don't want colored bars, use this:
     helpers.WipeColors()
     colors["DEFAULT_BUFF"] = { .4, .4, .4 }
     colors["DEFAULT_DEBUFF"] = { .4, .4, .4 }
-
-Font & texture
---------------
-    NugRunningConfig.width = 200       -- if w & h are present, they will override values from saved variables
-    NugRunningConfig.height = 20
-    
-    NugRunningConfig.texture = "Interface\\AddOns\\NugRunning\\statusbar"
-    NugRunningConfig.nameFont = { font = "Interface\\AddOns\\yourfont.ttf", size = 12 }
-    NugRunningConfig.timeFont = { font = "Interface\\AddOns\\yourfont.ttf", size = 10 }
-    NugRunningConfig.stackFont = { font = "Fonts\\FRIZQT__.TTF", size = 10 }
